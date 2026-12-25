@@ -1,19 +1,21 @@
-# UI3 并行界面
+# UI3 界面（默认）
 
-UI3 是基于 `design/UI3/` 设计稿实现的一套独立界面：鼠尾草绿、可可棕与杏色的本地模型工作室。它和现有界面并行存在，方便后续多人评审定稿。
+UI3 是 Ollama Studio 的默认界面，基于 `design/UI3/` 设计稿实现：鼠尾草绿、可可棕与杏色的本地模型工作室。原经典界面保留在 `/classic/` 作为备选入口。
 
 ## 入口与边界
 
 | 界面 | 入口 | 源码 |
 | --- | --- | --- |
-| 经典界面（默认） | `/` | `src/` |
-| UI3 | `/ui3/` | `ui3/` |
+| UI3（默认） | `/` | `ui3/`；根 `index.html` |
+| 经典界面（备选） | `/classic/` | `src/`；`classic/index.html` |
+| UI3 兼容入口 | `/ui3/`（重定向到 `/`） | `ui3/index.html` |
 | 历史界面 | 保留原状 | `ui-legacy/`、`ui-redesign/` |
 | UI3 设计参考 | 不参与构建 | `design/UI3/` |
 
-- `/` 仍是默认界面；接入 UI3 没有修改 `src/`、`ui-legacy/`、`ui-redesign/` 的任何文件。
-- UI3 是独立的 Vite 多页入口：开发时访问 `/ui3/`，构建后输出 `dist/ui3/index.html` 与带哈希的静态资源。
+- `/` 默认提供 UI3；经典界面保留在 `/classic/`。接入与切换 UI3 没有修改 `src/`、`ui-legacy/`、`ui-redesign/` 的任何文件。
+- 构建入口：根 `index.html` 输出 `dist/index.html`（UI3）；`classic/index.html` 输出 `dist/classic/index.html`；`/ui3/` 输出一个跳转到 `/` 的兼容页。
 - 原有的 `UI3/` 设计素材已原样移动到 `design/UI3/`，避免 macOS 大小写不敏感文件系统与 Linux CI 对 `UI3/`、`ui3/` 的路径混淆。
+- 项目标准图标是 `public/assets/app-icon.svg`（鼠尾草绿圆角底 + 白色萌芽笑脸，与 `ui3/components/Icon.tsx` 的 `BrandMark` 同一造型）；经典界面与 UI3 共用 `public/assets/` 下由它生成的 favicon、`apple-touch-icon` 等尺寸；菜单栏 App 的 `make-app-icon.swift` 与 `make-icon.swift` 也按同一几何绘制。
 
 ## 页面
 
@@ -27,13 +29,14 @@ UI3 是基于 `design/UI3/` 设计稿实现的一套独立界面：鼠尾草绿�
 
 ```bash
 npm run dev
-# 浏览器打开 http://127.0.0.1:39471/ui3/
+# 浏览器打开 http://127.0.0.1:39471/（UI3）
+# 经典界面：http://127.0.0.1:39471/classic/
 
 npm run build:web
-# 产物：dist/ui3/index.html
+# 产物：dist/index.html（UI3）、dist/classic/index.html（经典界面）
 ```
 
-生产服务器沿用现有 `server.ts` 的静态托管与鉴权，`npm start` 后访问 `/ui3/`。
+生产服务器沿用现有 `server.ts` 的静态托管与鉴权，`npm start` 后访问 `/`（UI3）或 `/classic/`（经典界面）。
 
 ## 状态共享
 
@@ -50,7 +53,9 @@ UI3 自己的界面状态使用 `ollama_ui3_*` 前缀，包括主题、强调色
 
 ## 验证记录
 
-验证日期：2026-11-08。验证对象：`ui3/`、`vite.config.ts` 的 UI3 入口。
+验证日期：2026-11-08（初始实现）、2026-12-25（默认入口切换）。验证对象：`ui3/`、`vite.config.ts` 的 UI3 入口、`classic/index.html`。
+
+- 入口切换验证（2026-12-25）：`npm run typecheck`、`lint`、`format:check`、`npm test` 与 `npm run build` 通过；`PORT=3108 node server.js` 下 `/` 返回 UI3（标题 `Ollama Studio · 模型工作室`）、`/classic/` 返回经典界面、`/ui3/` 返回跳转到 `/` 的兼容页，两个入口 JS 均返回 200。
 
 - `npm run typecheck`：通过。
 - `npm run lint`：通过。
@@ -66,5 +71,5 @@ UI3 自己的界面状态使用 `ollama_ui3_*` 前缀，包括主题、强调色
 
 ## 后续
 
-- 多人评审后在 UI3 与经典界面之间定稿；定稿前两套入口继续并行。
-- 如需把 UI3 设为默认，只需调整服务器根路径的静态入口，不需要改动现有页面代码。
+- UI3 已定为默认界面；经典界面保留在 `/classic/` 作为备选。
+- 后续视觉与交互调整直接在 `ui3/` 进行；若需把经典界面重新设为默认，调整 `index.html` 与 `vite.config.ts` 的入口即可。

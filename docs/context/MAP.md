@@ -236,7 +236,7 @@ App.startPullDownload / startModelScopeDownload / startHuggingFaceDownload
 
 ### `package.json`
 
-- 包名 `ollama-studio`，版本 `0.2.0`（唯一来源：`package.json`；`build.sh` 据此生成 DMG 名并注入 `Info.plist`），`private: true`，`license: Apache-2.0`，`type: module`。
+- 包名 `ollama-studio`，版本 `0.3.0`（唯一来源：`package.json`；`build.sh` 据此生成 DMG 名并注入 `Info.plist`），`private: true`，`license: Apache-2.0`，`type: module`。
 - 脚本：
   - `dev`：`vite --port=39471 --host=127.0.0.1`
   - `dev:lan`：`vite --port=39471 --host=0.0.0.0`

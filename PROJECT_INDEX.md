@@ -42,7 +42,7 @@ Ollama Studio 是一个 React + TypeScript + Vite 的 Ollama 本地模型管理�
 | 改生产静态托管/代理/鉴权/端口 | `server.ts`；`server/auth.ts`（登录页、会话 Cookie）；`server/security.ts`（Host/CSRF）；`package.json` 的 `start` / `build:server` |
 | 改/打包 macOS 菜单栏 App（菜单项、内置服务、图标、DMG） | `macos/menu-bar/main.swift`；`build.sh`；`Info.plist`；`make-icon.swift` / `make-app-icon.swift`；`package.json` 的 `build:menu`；`docs/context/RUNBOOK.md` 19 |
 | 改页面或界面模块 | `src/screens/*.tsx`；共享组件在 `src/components/`；页面切换在 `src/App.tsx` |
-| 改 UI3 并行界面、入口、主题或样式 | `ui3/README.md`；`ui3/App.tsx`；`ui3/screens/*.tsx`；`ui3/components/`；`ui3/styles/`；设计参考 `design/UI3/`；构建入口 `ui3/index.html` 与 `vite.config.ts` 的 `build.rollupOptions.input` |
+| 改 UI3 界面、入口、主题或样式 | `ui3/README.md`；`ui3/App.tsx`；`ui3/screens/*.tsx`；`ui3/components/`；`ui3/styles/`；设计参考 `design/UI3/`；入口 `index.html`（默认 UI3）、`classic/index.html`（经典备选）、`ui3/index.html`（重定向页）与 `vite.config.ts` 的 `build.rollupOptions.input` |
 | 改移动端导航/响应式 | `src/components/MobileNav.tsx`；`src/components/Sidebar.tsx`；`src/App.tsx`；`src/index.css` |
 | 改主题、配色、明暗模式、自定义强调色 | `src/context/ThemeContext.tsx`（`resolvePalette` / `buildCustomPalette`）；`src/index.css`；`src/components/ThemePaletteModal.tsx` |
 | 改中英文案 | `src/i18n/translations.ts`；调用处 `useAppTheme().t` |

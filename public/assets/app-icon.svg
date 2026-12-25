@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Ollama Studio">
+  <title>Ollama Studio</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d8959" />
+      <stop offset="1" stop-color="#405736" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)" />
+  <path
+    d="M32 11.6c11.4 0 18.4 8.4 18.4 19.2 0 11.6-8.2 21.6-18.4 21.6s-18.4-10-18.4-21.6c0-10.8 7-19.2 18.4-19.2Z"
+    fill="#fffdf8"
+  />
+  <path d="M32 11.6V5.2" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" />
+  <path d="M32 6.4c3.6 0 6.4-2.6 6.4-6-3.6 0-6.4 2.6-6.4 6Z" fill="#fffdf8" />
+  <circle cx="25" cy="29.2" r="2.3" fill="#526b43" />
+  <circle cx="39" cy="29.2" r="2.3" fill="#526b43" />
+  <path
+    d="M26.8 37.8c3.2 2.6 7.2 2.6 10.4 0"
+    fill="none"
+    stroke="#526b43"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+</svg>

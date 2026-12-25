@@ -370,6 +370,14 @@
 - **理由**：当前项目没有服务端数据库或用户账户，会话、模型参数、下载来源与 daemon 界面配置都保存在 localStorage；收藏只是“稍后再看”的书签，引入服务端状态会增加鉴权、迁移与清理成本。保存完整快照可让收藏项在刷新、断网或远端仓库暂时不可达时仍能显示并发起下载。
 - **范围/风险**：收藏是浏览器本地数据，换浏览器或清空站点数据会丢失；快照可能过时（量化、描述、仓库地址变化），收藏项保留来源页链接供核对；下载时优先使用收藏时量化，若已不存在则回退到快照中的第一个量化；localStorage 写入失败时只在当前会话可见并提示。见 `RISKS.md` R-052。
 
+### D-148 UI3 设为默认界面，经典界面保留为备选
+
+- **状态**：已确认（2026-12-25）。
+- **内容**：根 `index.html` 改为 UI3 入口，`/` 默认提供 UI3；经典界面迁至 `classic/index.html`，通过 `/classic/` 提供；`/ui3/` 作为兼容入口重定向到 `/`。`vite.config.ts` 的多页入口同步为 `index.html`、`classic/index.html`、`ui3/index.html`。标准图标统一为鼠尾草绿圆角底 + 白色萌芽笑脸（`public/assets/app-icon.svg`），同步 favicon、apple-touch-icon 与 macOS 菜单栏 App 图标。
+- **依据/来源**：`index.html`、`classic/index.html`、`ui3/index.html`、`vite.config.ts`、`public/assets/app-icon.svg`、`macos/menu-bar/make-app-icon.swift`、`macos/menu-bar/make-icon.swift`；2026-12-25 生产/开发路由验证。
+- **理由**：UI3 已完成桌面、平板、移动端视觉冒烟，成为主要迭代方向；默认入口统一到 UI3，同时保留 `/classic/` 回退路径，便于对比和回退。
+- **范围/风险**：经典界面源码 `src/` 未改动；`/ui3/` 仅为跳转页。UI3 的真实模型加载/推理、真实下载、`ollama create`、daemon 启停与完整键盘/屏幕阅读器 a11y 验收仍未执行。
+
 ## 待决策（尚未决定）
 
 以下事项**不是已选型**，不要据此声称已决定。确认后把对应条目移入“已确认”，写明理由、范围和来源。

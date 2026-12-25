@@ -253,6 +253,7 @@
 - 2026-10-29 11:03 重新打包（界面与离线提示更新后）：`npm run build:menu` 退出码 0，产物 `build/Ollama Studio Menu.app` 127 MB、DMG 46 MB；App 重启后 `OllamaStudioMenu` PID 39820 监听 `127.0.0.1:3210`，`/healthz` 200；通过 System Events 定位状态栏项目（1416,3）并截屏确认打包后的外观已生效。
 - 未验证：通过 App 发起真实 HF 下载或真实 `ollama create`；安装到 `/Applications`、登录项、自动更新、Developer ID 签名与公证。
 - 2026-10-29 20:24 重新打包（模型来源跳转 + 量化标签修复后）：`npm run build:menu` 退出码 0，产物 `build/Ollama Studio Menu.app` 127 MB、DMG 46 MB；旧 App 退出并释放 `127.0.0.1:3210` 后，新 App 已替换安装到 `/Applications/Ollama Studio Menu.app` 并启动，`GET /` 返回 200 且页面引用新 bundle `assets/index-uqZ7ePF8.js`。
+- 2026-12-25 重新打包（标准图标 + UI3 默认入口，0.3.0）：`npm run build:menu` 退出码 0；`build/Ollama Studio Menu.app` 133 MB，`build/Ollama Studio Menu-0.3.0.dmg` 54,521,856 字节，SHA256 `c0343bbfe5922fdfca65267d0b7d2edfdcdf5d62fa159a41f2c2061fb72b1963`；包内 `CFBundleShortVersionString` / `CFBundleVersion` 均为 `0.3.0`。已替换安装到 `/Applications/Ollama Studio Menu.app` 并启动：`/healthz` 200，`/` 为 UI3（`Ollama Studio · 模型工作室`），`/classic/` 为经典界面，`/ui3/` 返回跳转到 `/` 的兼容页。
 
 ### 20. 模型来源登记与渠道页面跳转
 

@@ -16,7 +16,7 @@
 | **发现与拉取**                                                                                                                         | **监控与设置**                                                                                                                                     |
 | [![发现与拉取：ModelScope、Hugging Face 与 Ollama 官方搜索](docs/assets/screenshots/zh/pull.png)](docs/assets/screenshots/zh/pull.png) | [![监控与设置：磁盘、内存、CPU、GPU 指标、缓存清理与服务控制](docs/assets/screenshots/zh/telemetry.png)](docs/assets/screenshots/zh/telemetry.png) |
 
-> **UI3 并行界面预览：** `/` 保留经典界面；鼠尾草绿 / 可可棕 / 杏色的 UI3 在 `/ui3/`，源码位于 `ui3/`，设计参考保存在 `design/UI3/`，现有界面代码未改动。详见 [`ui3/README.md`](ui3/README.md)。
+> **UI3 是默认界面：** `/` 提供鼠尾草绿 / 可可棕 / 杏色的 UI3；原经典界面保留在 `/classic/` 作为备选，`/ui3/` 重定向到 `/`。UI3 源码位于 `ui3/`，设计参考保存在 `design/UI3/`，经典界面源码保持原状。详见 [`ui3/README.md`](ui3/README.md)。
 
 ## 项目定位
 
@@ -134,7 +134,7 @@ open "build/Ollama Studio Menu.app"
 安装到 `/Applications`：打开下载或本地构建的 DMG，把 `Ollama Studio Menu` 拖入 `/Applications`：
 
 ```bash
-open "build/Ollama Studio Menu-<version>.dmg"   # 如 0.2.0
+open "build/Ollama Studio Menu-<version>.dmg"   # 如 0.3.0
 ```
 
 构建产物为 `build/Ollama Studio Menu.app` 与 `build/Ollama Studio Menu-<version>.dmg`，版本号取自 `package.json`，文件名随之变化。App 会启动内置 Node 服务并监听 `127.0.0.1:3210`，在默认浏览器打开仪表盘，菜单栏提供“打开 Web / 打开日志 / 退出”。重新打包前需先退出正在运行的实例。
@@ -208,16 +208,16 @@ npm run build
 
 ### 目录结构
 
-| 路径                                                        | 职责                                                         |
-| ----------------------------------------------------------- | ------------------------------------------------------------ |
-| `src/screens/`                                              | 页面级 UI：模型库、聊天、拉取、Modelfile 实验室、遥测        |
-| `src/components/`、`src/api/`、`src/context/`、`src/hooks/` | 共享 UI、Ollama/代理客户端、主题/i18n、轮询                  |
-| `ui3/`                                                      | UI3 并行入口（`/ui3/`）、页面、设计变量与样式                |
-| `design/UI3/`                                               | UI3 设计参考与原始截图，不参与构建                           |
-| `server.ts`、`server/`                                      | Express 服务、`/ollama` 代理、下载、缓存、导出、指标、daemon |
-| `macos/menu-bar/`                                           | Swift/AppKit 菜单栏 App 与 `build:menu` 脚本                 |
-| `docs/context/`                                             | 当前状态、目录映射、运行手册、决策、风险                     |
-| `AGENTS.md`、`PROJECT_INDEX.md`                             | 协作规则与“任务 → 文件”路由                                  |
+| 路径                                                        | 职责                                                             |
+| ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| `src/screens/`                                              | 页面级 UI：模型库、聊天、拉取、Modelfile 实验室、遥测            |
+| `src/components/`、`src/api/`、`src/context/`、`src/hooks/` | 共享 UI、Ollama/代理客户端、主题/i18n、轮询                      |
+| `ui3/`                                                      | 默认 UI3（`/` 提供，`/ui3/` 重定向到 `/`）、页面、设计变量与样式 |
+| `design/UI3/`                                               | UI3 设计参考与原始截图，不参与构建                               |
+| `server.ts`、`server/`                                      | Express 服务、`/ollama` 代理、下载、缓存、导出、指标、daemon     |
+| `macos/menu-bar/`                                           | Swift/AppKit 菜单栏 App 与 `build:menu` 脚本                     |
+| `docs/context/`                                             | 当前状态、目录映射、运行手册、决策、风险                         |
+| `AGENTS.md`、`PROJECT_INDEX.md`                             | 协作规则与“任务 → 文件”路由                                      |
 
 ### 一分钟架构
 

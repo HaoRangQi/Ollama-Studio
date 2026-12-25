@@ -133,9 +133,10 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       rollupOptions: {
-        // 经典界面保留在 `/`；UI3 以独立入口并行提供在 `/ui3/`。
+        // UI3 是默认入口 `/`；经典界面保留在 `/classic/`，`/ui3/` 兼容重定向到 `/`。
         input: {
           main: path.resolve(import.meta.dirname, 'index.html'),
+          classic: path.resolve(import.meta.dirname, 'classic/index.html'),
           ui3: path.resolve(import.meta.dirname, 'ui3/index.html')
         }
       }

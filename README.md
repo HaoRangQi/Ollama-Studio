@@ -16,7 +16,7 @@ A macOS-style model manager and chat interface for local Ollama models. Model br
 | **Discover & Pull** | **Telemetry & Settings** |
 | [![Discover & Pull: ModelScope, Hugging Face, and Ollama registry search](docs/assets/screenshots/en/pull.png)](docs/assets/screenshots/en/pull.png) | [![Telemetry & Settings: disk, memory, CPU, GPU, cache cleanup, and service control](docs/assets/screenshots/en/telemetry.png)](docs/assets/screenshots/en/telemetry.png) |
 
-> **UI3 preview (parallel UI):** `/` keeps the classic interface; the sage/cocoa/apricot UI3 is available at `/ui3/`. Its source is `ui3/`, design references are kept in `design/UI3/`, and existing UI code is unchanged. See [`ui3/README.md`](ui3/README.md).
+> **UI3 is the default UI:** `/` serves the sage/cocoa/apricot UI3. The previous interface is kept as a fallback at `/classic/`, and `/ui3/` redirects to `/`. UI3's source is `ui3/`, design references are kept in `design/UI3/`, and the classic UI source is unchanged. See [`ui3/README.md`](ui3/README.md).
 
 ## Project Overview
 
@@ -134,7 +134,7 @@ open "build/Ollama Studio Menu.app"
 To install it, open the downloaded or locally built DMG and drag `Ollama Studio Menu` to `/Applications`:
 
 ```bash
-open "build/Ollama Studio Menu-<version>.dmg"   # e.g. 0.2.0
+open "build/Ollama Studio Menu-<version>.dmg"   # e.g. 0.3.0
 ```
 
 The build produces `build/Ollama Studio Menu.app` and `build/Ollama Studio Menu-<version>.dmg` — the version comes from `package.json`, so the filename tracks it. The app starts the bundled Node server on `127.0.0.1:3210`, opens the dashboard in the default browser, and provides Open Web / Open Log / Quit in the menu bar. Quit a running instance before rebuilding.
@@ -212,7 +212,7 @@ npm run build
 | --- | --- |
 | `src/screens/` | Page-level UI: models, chat, pull, Modelfile lab, telemetry |
 | `src/components/`, `src/api/`, `src/context/`, `src/hooks/` | Shared UI, Ollama/proxy clients, theme/i18n, polling |
-| `ui3/` | Parallel UI3 entry (`/ui3/`), pages, design tokens and styles |
+| `ui3/` | Default UI3 (served at `/`; `/ui3/` redirects to `/`), pages, design tokens and styles |
 | `design/UI3/` | UI3 design references and source screenshots; not built |
 | `server.ts`, `server/` | Express server, `/ollama` proxy, downloads, cache, export, metrics, daemon |
 | `macos/menu-bar/` | Swift/AppKit menu bar app and `build:menu` script |

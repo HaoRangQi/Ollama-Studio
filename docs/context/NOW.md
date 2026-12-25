@@ -2,9 +2,9 @@
 
 > 当前状态快照。接续任务先读这里；稳定事实见 `README.md` / `README.zh-CN.md` / `MAP.md`，决策见 `DECISIONS.md`，风险见 `RISKS.md`。
 >
-> 更新日期：2026-11-08
+> 更新日期：2026-12-25
 > 核验对象：仓库根目录、`src/`、`server/`、`server.ts`、`vite.config.ts`、`package.json`、`tsconfig.json`、`macos/menu-bar/`、测试与 CI 配置、`docs/context/`
-> 更新范围：完成第三阶段工程化与功能收口：Vitest/ESLint/Prettier/strict/CI、依赖清理、模型参数默认值与显存 keep_alive、多会话、代码块渲染、i18n 补全、空模型状态、下载任务持久化、GGUF CLI 预检、可选代理令牌、开发服务器回环绑定、字体自托管、Apache-2.0 与 Git 基线；并接入 ModelScope 渠道、服务端后台下载任务、浮层外部点击关闭与 Ollama 缓存扫描/清理。2026-10-29 修复缓存清理忽略 `manifests-v2` symlink 的误删事故（D-140、R-042），把 Hugging Face 下载改为服务端直下 GGUF + `ollama create`（D-141、R-049），新增 macOS 菜单栏封装（D-142、R-050），并按首版复刻 Chat 导航图标（显式组合 `chat` + `_` + `spa` + `rk`）。2026-10-29 重写 README 安装/开发章节，修复切换模型库渠道清空输入，离线提示标题加大加粗标红，并更新菜单栏 App 外观与打包产物，发布首个 GitHub Release `v0.1.0`。2026-10-29 补 Ollama 一键启动并把启停入口从头菜单收到遥测页（D-143 修订）、模型卡片跳回下载来源的渠道页面与量化标签取消截断（D-144）、模型搜索词跨标签页保留、版本号收敛到 `package.json` 单一来源，发布 `v0.2.0`。2026-11-03 完成安全审计 P0 修复：会话 Cookie 鉴权、Host/CSRF 校验、缓存清理活动下载锁与跨进程锁、非回环失败关闭、代理头剥离。未做完整人工视觉/a11y 验收；未在真实 UI 点击验证模型加载/卸载；事故后真实 `~/.ollama/models` 仅只读扫描，未再执行清理。2026-11-08 新增 `/ui3/` 并行界面：源码在 `ui3/`，设计参考原样迁移到 `design/UI3/`，经典界面保持不变；已完成桌面/平板/移动端视觉冒烟，详见“UI3 并行界面”。同日新增搜索结果本地收藏与双界面收藏夹（不下载，共用 `ollama_favorite_models_v1` 快照）。
+> 更新范围：完成第三阶段工程化与功能收口：Vitest/ESLint/Prettier/strict/CI、依赖清理、模型参数默认值与显存 keep_alive、多会话、代码块渲染、i18n 补全、空模型状态、下载任务持久化、GGUF CLI 预检、可选代理令牌、开发服务器回环绑定、字体自托管、Apache-2.0 与 Git 基线；并接入 ModelScope 渠道、服务端后台下载任务、浮层外部点击关闭与 Ollama 缓存扫描/清理。2026-10-29 修复缓存清理忽略 `manifests-v2` symlink 的误删事故（D-140、R-042），把 Hugging Face 下载改为服务端直下 GGUF + `ollama create`（D-141、R-049），新增 macOS 菜单栏封装（D-142、R-050），并按首版复刻 Chat 导航图标（显式组合 `chat` + `_` + `spa` + `rk`）。2026-10-29 重写 README 安装/开发章节，修复切换模型库渠道清空输入，离线提示标题加大加粗标红，并更新菜单栏 App 外观与打包产物，发布首个 GitHub Release `v0.1.0`。2026-10-29 补 Ollama 一键启动并把启停入口从头菜单收到遥测页（D-143 修订）、模型卡片跳回下载来源的渠道页面与量化标签取消截断（D-144）、模型搜索词跨标签页保留、版本号收敛到 `package.json` 单一来源，发布 `v0.2.0`。2026-11-03 完成安全审计 P0 修复：会话 Cookie 鉴权、Host/CSRF 校验、缓存清理活动下载锁与跨进程锁、非回环失败关闭、代理头剥离。未做完整人工视觉/a11y 验收；未在真实 UI 点击验证模型加载/卸载；事故后真实 `~/.ollama/models` 仅只读扫描，未再执行清理。2026-11-08 新增 `/ui3/` 并行界面：源码在 `ui3/`，设计参考原样迁移到 `design/UI3/`，经典界面保持不变；已完成桌面/平板/移动端视觉冒烟，详见“UI3 并行界面”。同日新增搜索结果本地收藏与双界面收藏夹（不下载，共用 `ollama_favorite_models_v1` 快照）。2026-12-25 标准图标定为绿色圆角底 + 白色萌芽笑脸（`public/assets/app-icon.svg`，同步 favicon、apple-touch-icon、菜单栏模板图标与 App 图标），并将 UI3 扶正为默认入口 `/`，经典界面保留在 `/classic/` 作为备选，`/ui3/` 重定向到 `/`。
 
 ## 当前目标
 
@@ -17,6 +17,7 @@
 ### UI3 并行界面（2026-11-08）
 
 - [x] 新增独立 Vite 多页入口 `/ui3/`（源码 `ui3/`，构建输出 `dist/ui3/`）；`/` 的经典界面、`src/`、`ui-legacy/`、`ui-redesign/` 均未改动，只有 `vite.config.ts` 增加多入口、`.prettierignore` 忽略设计参考目录。
+- [x] 2026-12-25 扶正 UI3：根 `index.html` 改为 UI3；经典界面迁至 `classic/index.html` 并通过 `/classic/` 提供；`/ui3/` 改为跳转到 `/` 的兼容页；`vite.config.ts` 的 `build.rollupOptions.input` 更新为 `index.html`、`classic/index.html`、`ui3/index.html`。生产服务器验证 `/` 为 UI3、`/classic/` 为经典界面、`/ui3/` 返回跳转页，两个入口 JS 均返回 200。
 - [x] 将原根目录 `UI3/` 设计素材原样移动到 `design/UI3/`，解决 macOS 大小写不敏感文件系统将 `UI3/` 与 `ui3/` 视为同一目录、以及 Linux CI 路径不一致的问题。
 - [x] 完成五个页面：即时对话、模型库、发现与拉取、Modelfile 实验室、监控与设置；复用现有 API 与服务端任务，通过 `ui3/lib/legacy.ts` 只读重导出业务逻辑，不复制协议。
 - [x] 独立视觉系统：鼠尾草绿 / 可可棕 / 杏色 token，明暗主题与五套强调色，中英双语，⌘K 命令面板、主题调色盘、移动端底部导航。
@@ -79,6 +80,7 @@
 - [x] 离线提示强化（2026-10-29）：`ConnectionBanner` 在离线态把标题由 13px semibold 改为 16px bold，并使用 `--app-danger-text`（深色 `#ffb4ab`、浅色 `#b3261e`）；“正在连接”和“已连接但无模型”两种状态保持原样。用 `OLLAMA_HOST=http://127.0.0.1:9` 启动生产服务 + headless Chrome 截图验证，文字明显大于副标题且为红色。
 - [x] 首个 GitHub Release `v0.1.0`（2026-10-29）：tag 指向 `0f76bae`，附 macOS DMG（48,175,616 字节，SHA256 `e405e7f2…abefc6`）；Releases 仅保留该版本。发布为手动执行，无自动流水线；DMG 未在 `/Applications` 安装验证。
 - [x] GitHub Release `v0.2.0`（2026-10-29）：tag 指向本次发布提交，附 macOS DMG `Ollama Studio Menu-0.2.0.dmg`（48,175,616 字节，SHA256 `d0edc737…61e6f62`）；该 DMG 已安装到 `/Applications/Ollama Studio Menu.app` 并启动验证（`CFBundleShortVersionString` 0.2.0，`GET /` 200）。发布仍为手动执行，无自动流水线。
+- [x] UI3 设为默认界面与标准图标（2026-12-25）：根 `index.html` 改为 UI3，`/classic/` 保留经典界面，`/ui3/` 重定向到 `/`；标准图标统一为 `public/assets/app-icon.svg`（绿色圆角底 + 白色萌芽笑脸），同步 favicon、apple-touch-icon、菜单栏模板图标与 App 图标。见 `DECISIONS.md` D-148。
 - [x] 下载改为服务端后台任务（2026-10-28）：新增 `server/downloads.ts` 与 `/api/downloads`（`POST` 创建/复用、`GET` 列表或单个、`DELETE` 取消），下载由服务端持有，浏览器只轮询进度。刷新页面后前端用 `listDownloadJobs()` 接回仍在运行的任务并自动回到拉取页；Ollama 分层 `total/completed` 聚合移到服务端，客户端不再自己算。`DownloadTask` 增加 `kind`，撤销/暂停后“继续”按来源分流——ModelScope 任务用服务端保留的 `target` 重新发起，不会再错误地走 `ollama pull <namespace>/<name>`（此前会报 `pull model manifest: file does not exist`）。旧的 `src/api/modelscope.ts` 流式客户端已删除。
 - [x] 浮层外部点击关闭（2026-10-28）：新增 `src/hooks/useDismissable.ts`（点击外部 + Esc，回调存 ref 避免重复绑定），接入聊天页的模型选择、采样参数、会话列表与顶栏的通知中心、个人面板；此前这些浮层只能靠再次点击触发按钮或面板内关闭按钮收起。模型卡 `⋮` 菜单原本用 `fixed inset-0` 遮罩，行为不变。
 - [x] Ollama 缓存管理（2026-10-28，2026-10-29 修复）：新增 `server/cache.ts` 与 `/api/cache`（`GET` 扫描、`POST /api/cache/cleanup` 清理），遥测页“缓存清理”卡片替换原只读占位。扫描 `OLLAMA_MODELS`（默认 `~/.ollama/models`）的 `blobs/`、`manifests/` 与 `manifests-v2/`，把完整 blob 分为被 manifest/metadata 引用/未引用，另计 `*-partial`、`*-partial-N` 分块与应用临时目录 `ollama-studio-*`；清理前重新扫描，只处理勾选类别，orphan 同盘移入 `.ollama-studio-trash` 而非直接删除（D-140）。安全规则：manifest 解析失败、v2 symlink 悬空或越界时禁止清理未引用 blob（409）；有后台下载进行中时禁止清理未完成下载（409）；10 分钟内修改过的文件跳过。2026-10-29 修复前，旧版忽略 `manifests-v2` symlink，导致两个模型被误删（R-042）。确认弹窗支持展开三类逐文件明细（名称、类型、大小、修改时间、完整路径，按体积排序，每类最多 500 条），并提供 `POST /api/cache/reveal` 在系统文件管理器中定位文件/目录；该接口只允许模型目录内路径或 `ollama-studio-*` 临时目录（`realpath` 校验，越界 403）。
@@ -185,6 +187,6 @@
 - 生产代理、鉴权与静态托管：`server.ts`
 - 测试与 CI：`src/**/*.test.ts`、`server/**/*.test.ts`、`vitest.config.ts`、`.github/workflows/ci.yml`
 - 构建与脚本：`package.json`、`tsconfig.json`、`eslint.config.js`、`.prettierrc.json`
-- UI3 并行界面：`ui3/README.md`、`ui3/App.tsx`、`ui3/screens/`、`ui3/styles/`、`design/UI3/`、`vite.config.ts` 的 `build.rollupOptions.input`
+- UI3 界面：`ui3/README.md`、`index.html`、`classic/index.html`、`ui3/index.html`、`ui3/App.tsx`、`ui3/screens/`、`ui3/styles/`、`design/UI3/`、`vite.config.ts` 的 `build.rollupOptions.input`
 - 执行记录与验证命令：`RUNBOOK.md`
 - 已知风险：`RISKS.md`
